@@ -1,0 +1,5 @@
+fastapi[standard]
+uvicorn=0.47.0
+
+
+
