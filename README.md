@@ -1,57 +1,53 @@
-# FastAPI Backend
+﻿# FastAPI Backend
 
-A minimal FastAPI backend with two simple routes: a home page and a health check.
+A minimal FastAPI backend providing a small demo API with home, health, and version routes.
 
 ## Requirements
 - Python 3.10+
 - `pip`
-- See `requirements.txt` for pinned dependencies (install with `pip install -r requirements.txt`).
+- Install dependencies from `requirements.txt`
 
-## Setup (Windows)
+## Setup
 1. Create and activate a virtual environment:
 
 ```powershell
 python -m venv .venv
-.\\.venv\\Scripts\\Activate.ps1    # PowerShell
-# or .\\.venv\\Scripts\\activate   # cmd
+.\.venv\Scripts\Activate.ps1    # PowerShell
+# or .\.venv\Scripts\activate   # cmd
 ```
 
 2. Install dependencies:
 
 ```powershell
 pip install -r requirements.txt
-# or: pip install fastapi uvicorn
 ```
 
 ## Run
 
-You can run the app directly (the project uses `PORT` env var, default 8000):
+### Run directly with Python
 
 ```powershell
-\$env:PORT = 8000
+$env:PORT = 8000
 python main.py
 ```
 
-Or run with Uvicorn for development:
+### Run with Uvicorn (recommended for development)
 
 ```powershell
 uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-## Endpoints
-- `GET /` — returns a welcome message: `{ "message": "This is home page" }`
-- `GET /health` — returns service status: `{ "status": "ok" }`
+## API Endpoints
+- `GET /` — returns a welcome message and a link to the API docs.
+- `GET /health` — returns service status and a UTC timestamp.
+- `GET /version` — returns the app name and version.
 
 ## Environment
 - `PORT` — port to bind the server (default: `8000`).
 
-## Notes
-- The application entrypoint is `main.py` which calls Uvicorn when run as `__main__`.
-- Adjust `requirements.txt` to pin versions for deployment.
- - I created this project intending to deploy it to a server, but unfortunately I couldn't find any free hosting providers.
-
-## Contributing
-Feel free to open issues or submit pull requests.
+## Project Files
+- `main.py` — FastAPI application and entrypoint.
+- `requirements.txt` — project dependencies.
 
 ## License
 MIT
